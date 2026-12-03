@@ -1,8 +1,8 @@
 # TEAM · Track 5 · Day 04
 
-- **Tên nhóm**
-- **Lớp**
-- **Nhóm red-team của chúng tôi trong Lab 4 (nhóm bên cạnh)**
+- **Tên nhóm:** BSFactor (làm cá nhân)
+- **Lớp:** K5-L3
+- **Nhóm red-team của chúng tôi trong Lab 4 (nhóm bên cạnh):** Tự red-team (làm cá nhân)
 
 ## Thành viên
 
@@ -10,8 +10,7 @@
 
 | STT | Tên GitHub | Họ và tên (bản riêng) | MSSV (bản riêng) | Phần việc trước Ngày 5 |
 |---:|---|---|---|---|
-| 1 | | | | |
-| 2 | | | | |
+| 1 | BSFactor | | | Quy tắc SQL, SLA, lineage cột, hợp đồng và charter |
 
 ## Vai trong ba chu trình và Lab 4
 
@@ -19,18 +18,18 @@ Vai đổi sau mỗi chu trình: **Người gõ** (gõ SKILL.md và nạp bản 
 
 | Phần | Người gõ | Người đọc slide | Người thử |
 |---|---|---|---|
-| Chu trình 1 · skill hồ sơ | | | |
-| Chu trình 2 · skill quy tắc | | | |
-| Chu trình 3 · skill sự cố | | | |
-| Lab 4 · skill-off | | | |
+| Chu trình 1 · skill hồ sơ | BSFactor | BSFactor | BSFactor |
+| Chu trình 2 · skill quy tắc | BSFactor | BSFactor | BSFactor |
+| Chu trình 3 · skill sự cố | BSFactor | BSFactor | BSFactor |
+| Lab 4 · skill-off | BSFactor | BSFactor | BSFactor |
 
 ## INDIVIDUAL
 
 Mỗi bạn sao chép mục dưới đây và ghi một việc cụ thể mình đã làm cùng một điều mình học được. Bài viết cá nhân nộp riêng trên LMS.
 
-### @ten-github
+### @BSFactor
 
-- **Phần tôi đã đóng góp**
-- **Điều tôi học được**
+- **Phần tôi đã đóng góp:**
+- **Điều tôi học được:**
 
 Fork của bài lab hiển thị công khai. Dùng tên GitHub và để trống hai cột họ tên, MSSV trong bản đẩy lên fork. Nếu lớp cần các thông tin này, điền vào bản riêng và gửi qua kênh do giảng viên chỉ định.

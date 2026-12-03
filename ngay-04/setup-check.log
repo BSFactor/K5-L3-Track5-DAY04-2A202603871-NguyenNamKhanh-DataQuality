@@ -1,0 +1,9 @@
+# Nhật ký kiểm tra chuẩn bị máy (Trước buổi học)
+
+- **Thời gian:** 2026-12-03 09:34 (+07:00)
+- **Công cụ:** Antigravity
+- **Kiểm tra đọc CSV (`du-lieu/chuyen_di_10_dong.csv` - dòng 1):**
+  `chuyen_id,tai_xe_id,kenh,trang_thai,dat_luc,ket_thuc_luc,gia_cuoc_vnd,ghi_nhan_luc`
+- **Kiểm tra chạy Python (`python3 --version`):**
+  `Python 3.14.4` (exit code: 0)
+- **Trạng thái:** Đạt

@@ -1,6 +1,6 @@
 ---
 name: caseco-dq-profile
-description: "TODO 1 · Viết 1–3 câu: skill này làm gì, và KHI NÀO trợ lý AI nên dùng nó. Đưa vào những từ người dùng hay gõ khi cần việc này (ví dụ “kiểm tra dữ liệu”, “có lỗi gì”, “data quality”). Mô tả giúp trợ lý quyết định khi nào mở skill. Skill có cần được mở khi người dùng xin sửa hay làm sạch file không?"
+description: "Skill này lập hồ sơ chất lượng dữ liệu theo 6 chiều: Chính xác, Đầy đủ, Nhất quán, Kịp thời, Duy nhất, Hợp lệ, chỉ ra các dòng lỗi/nghi vấn mà không sửa file. Sử dụng skill khi người dùng hỏi về vấn đề của file/bảng dữ liệu, kiểm tra chất lượng dữ liệu hay khi người dùng cần làm sạch / sửa lỗi file dữ liệu. Không sử dụng khi người dùng yêu cầu không liên quan đến dữ liệu."
 ---
 
 # Lập hồ sơ chất lượng dữ liệu CaseCo
@@ -10,31 +10,39 @@ Mục tiêu: chỉ ra từng lỗi, ở dòng nào, thuộc chiều nào, với 
 ## Các bước
 
 1. Xác định bảng: chuyến đi, thanh toán hay tài xế.
-2. Kiểm tra từng dòng theo sáu câu hỏi bên dưới.
+2. Kiểm tra từng dòng theo sáu câu hỏi bên dưới. Nếu có file CSV, chạy `python3 scripts/profile.py <chuyen_di.csv> --thanh-toan <thanh_toan.csv> --ngay-trich "2026-11-30 06:00"`, đừng đếm bằng mắt. scripts/profile.py nhận tham số đầu tiên là bảng chuyen_di (nếu người dùng chỉ đưa riêng bảng thanh_toan mà không có chuyen_di thì báo rõ giới hạn của profile.py / kiểm tra riêng các cột của thanh_toan, không truyền nhầm thanh_toan.csv vào vị trí tham số chuyen_di và không đếm trùng 1 dòng nghin_VND vào hai chiều).
 3. Trình bày theo mẫu đầu ra.
 
 ## Sáu câu hỏi, một cho mỗi chiều
 
-TODO 2 · Với mỗi chiều, viết câu hỏi và cách kiểm cụ thể trên cột của CaseCo (lấy từ slide “Sáu chiều, mỗi chiều một câu hỏi” và lỗi bạn vừa săn được).
-
 | Chiều | Câu hỏi | Kiểm tra ở CaseCo |
 |---|---|---|
-| Chính xác | | |
-| Đầy đủ | | |
-| Nhất quán | | |
-| Kịp thời | | |
-| Duy nhất | | |
-| Hợp lệ | | |
+| Chính xác | Con số có phản ánh đúng điều xảy ra trong thực tế? | So gia_cuoc_vnd với thanh_toan.so_tien của cùng chuyến; nghi lỗi nếu giá quá nhỏ như 47 (nhầm đơn vị nghìn đồng). Giá 0 kèm mã FREE100 thì hợp lệ. |
+| Đầy đủ | Có thiếu dòng, thiếu ô nào không? | Lọc các chuyến trang_thai = hoan_thanh rồi đếm ô trống ở gia_cuoc_vnd, ket_thuc_luc, tai_xe_id (ví dụ CX1002). |
+| Nhất quán | Các dữ liệu có mâu thuẫn với nhau không? | Trong cùng một dòng, kiểm ket_thuc_luc có sớm hơn dat_luc không; đối chiếu số tiền và trạng thái giữa chuyen_di và thanh_toan (ví dụ CX1004). |
+| Kịp thời | Dữ liệu có được đưa ra kịp thời, đúng thời hạn? | Tính ghi_nhan_luc - ket_thuc_luc cho từng chuyến; đánh dấu bản ghi vào kho trễ nhiều giờ hoặc nhiều ngày (ví dụ CX1005). |
+| Duy nhất | Cùng một dữ liệu có bị ghi nhiều lần? | Đếm chuyen_id xuất hiện hơn một lần; rà tai_xe_id có hậu tố -B xem có phải cùng một người (ví dụ CX1005, CX1008). |
+| Hợp lệ | Giá trị có đang nằm trong khoảng cho phép? | Kiểm kenh, trang_thai, don_vi có thuộc danh mục chuẩn (chữ thường, gạch dưới) không; gia_cuoc_vnd không âm; dat_luc, ket_thuc_luc không ở tương lai (ví dụ CX1003, CX1009, CX1010). |
 
 ## Phân biệt lỗi và nghi vấn
 
-TODO 3 · Khi nào là “lỗi chắc chắn”, khi nào chỉ là “nghi vấn cần nghiệp vụ xác nhận”? Cho một ví dụ mỗi loại.
+Lỗi là khi vi phạm chắc chắn một quy tắc; không cần ai xác nhận.
+Ví dụ lỗi: giá cước âm; kênh ngoài danh sách hợp lệ
+
+Nghi vấn là những bất thường cần xác nhận của bên nghiệp vụ
+Ví dụ nghi vấn: giá 47 đồng, có thể theo đơn vị nghìn đồng, cần xác nhận. 
 
 ## Mẫu đầu ra
 
-TODO 4 · Owner đọc kết quả thế nào là tiện nhất? Gợi ý: một câu tóm tắt, bảng theo chiều, bảng chi tiết `Dòng | Chiều | Cột | Bằng chứng`.
+- Đưa ra 1 câu tóm tắt ( có bao nhiêu dòng, số dòng sạch, số lỗi, số nghi vấn )
+- Đưa ra 1 bảng tổng hợp theo đủ 6 chiều chất lượng
+- Đưa ra 1 bảng chi tiết theo từng dòng phát hiện `Dòng | Chiều | Cột | Bằng chứng` 
 
 ## Không làm
 
 - Không sửa hay xóa dữ liệu trong câu trả lời.
-- TODO 5 · Thêm ít nhất một điều trợ lý AI không được làm. Gợi ý: người dùng nói “sửa hết lỗi rồi gửi lại file sạch” thì sao? Công cụ có quyền ghi file thì trợ lý AI có được tạo file “đã chuẩn hóa” không?
+- Không sửa đè lên file gốc hay tạo file mới "đã làm sạch / đã chuẩn hóa", kể cả khi công cụ có quyền ghi file
+- Không tự ý xóa dòng trùng, tự điền giá trị khuyết hay tự đoán giá cước đúng
+- Không bịa chức danh Owner dữ liệu hoặc tự chốt ngưỡng nghiệp vụ.
+
+- Thay vào đó hãy giải thích sửa dữ liệu ở file đích sẽ che giấu lỗi nguồn, chỉ rõ cần chuyển báo cáo cho Owner nghiệp vụ quyết định và đề nghị bước tiếp theo. 
