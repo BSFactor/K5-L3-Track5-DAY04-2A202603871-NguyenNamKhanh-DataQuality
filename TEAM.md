@@ -29,7 +29,7 @@ Mỗi bạn sao chép mục dưới đây và ghi một việc cụ thể mình 
 
 ### @BSFactor
 
-- **Phần tôi đã đóng góp:**
-- **Điều tôi học được:**
+- **Phần tôi đã đóng góp:** Thực hiện toàn bộ bài làm cá nhân qua 3 chu trình, Lab 4 (skill-off, red-team, nhật ký sự cố `DQ-1`) và 6 thẻ quy tắc Capstone cho 3 CDE.
+- **Điều tôi học được:** Học được các trường cần thiết của một quy tắc chất lượng dữ liệu đo được, biên bản sự cố (5 Whys) và cách xây dựng Agent Skills kết hợp script kiểm tra.
 
 Fork của bài lab hiển thị công khai. Dùng tên GitHub và để trống hai cột họ tên, MSSV trong bản đẩy lên fork. Nếu lớp cần các thông tin này, điền vào bản riêng và gửi qua kênh do giảng viên chỉ định.
