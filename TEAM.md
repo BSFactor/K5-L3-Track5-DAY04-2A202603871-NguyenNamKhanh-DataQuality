@@ -1,7 +1,7 @@
 # TEAM · Track 5 · Day 04
 
 - **Tên nhóm:** BSFactor (làm cá nhân)
-- **Lớp:** K5-L3
+- **Lớp:** K5-L3 Track 5
 - **Nhóm red-team của chúng tôi trong Lab 4 (nhóm bên cạnh):** Tự red-team (làm cá nhân)
 
 ## Thành viên
@@ -10,7 +10,7 @@
 
 | STT | Tên GitHub | Họ và tên (bản riêng) | MSSV (bản riêng) | Phần việc trước Ngày 5 |
 |---:|---|---|---|---|
-| 1 | BSFactor | | | Quy tắc SQL, SLA, lineage cột, hợp đồng và charter |
+| 1 | BSFactor | Nguyễn Nam Khánh | 2A202603871 | Quy tắc SQL, SLA, lineage cột, hợp đồng và charter |
 
 ## Vai trong ba chu trình và Lab 4
 
